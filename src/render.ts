@@ -1,0 +1,40 @@
+// =====================
+//       Imports
+// =====================
+
+import { Post } from "./types";
+
+import { addPost, getPosts } from "./posts";
+
+// Create post card
+export function createPostCard(post: Post): HTMLLIElement{
+    const postCard = document.createElement("li");
+
+    postCard.classList.add("entry");
+
+    postCard.dataset.postId = post.id;
+
+    const header = document.createElement("div");
+
+    header.classList.add("entry-header");
+
+    const content = document.createElement("div");
+
+    const author = document.createElement("h3");
+
+    author.textContent = post.name;
+
+    const message = document.createElement("p");
+
+    message.classList.add("entry-message");
+
+    message.textContent = post.message;
+
+    content.append(author, message);
+
+    header.append(content);
+
+    postCard.append(header);
+
+    return postCard;
+}
