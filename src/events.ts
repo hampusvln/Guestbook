@@ -2,7 +2,9 @@
 //       Imports
 // =====================
 
-import { addPost } from "./posts";
+import { addPost } from "./posts.js";
+
+import { renderApp } from "./render.js";
 
 // =====================
 //      Form events
@@ -37,6 +39,7 @@ export function initializeFormEvents(): void {
         document.querySelector<HTMLFormElement>(
             "#guestbook-form"
         );
+
     // Form submit
     if (
         form &&
@@ -54,7 +57,7 @@ export function initializeFormEvents(): void {
             if (typeof newPost === "string") {
                 return showFormError(newPost)
             } else {
-                return 
+                renderApp(); 
             }
         })
     }

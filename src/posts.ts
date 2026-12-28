@@ -2,7 +2,7 @@
 //       Imports
 // =====================
 
-import { Post } from "./types";
+import { Post } from "./types.js";
 
 // =====================
 //        Post 

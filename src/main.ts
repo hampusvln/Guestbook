@@ -2,8 +2,8 @@
 //       Imports
 // =====================
 
-import { initializeFormEvents } from "./events";
-import { renderApp, renderPosts } from "./render";
+import { initializeFormEvents } from "./events.js";
+import { renderApp } from "./render.js";
 
 
 

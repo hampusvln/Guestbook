@@ -2,9 +2,9 @@
 //       Imports
 // =====================
 
-import { Post } from "./types";
+import { Post } from "./types.js";
 
-import { addPost, getPosts } from "./posts";
+import { addPost, getPosts } from "./posts.js";
 
 // Create post card
 export function createPostCard(post: Post): HTMLLIElement{
