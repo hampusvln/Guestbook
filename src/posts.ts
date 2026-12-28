@@ -10,17 +10,26 @@ import { Post } from "./types";
 
 export const posts: Post[] =[];
 
+// add post
 export function addPost(
-    id: string,
     name: string,
-    message: string,
-    createdAt: string,
+    message: string
 ): Post | undefined {
+
+    const validationError = validatePost(
+        name,
+        message
+    );
+
+    if (validationError !== null) {
+        console.log(validationError);
+        return undefined;
+    }
 
     const post: Post = {
         id: crypto.randomUUID(),
-        name: name,
-        message: message,
+        name: name.trim(),
+        message: message.trim(),
         createdAt: new Date().toISOString()
     };
 
@@ -31,6 +40,31 @@ export function addPost(
     return post;
 }
 
+// get all posts
 export function getPosts(): Post[] {
     return posts;
+}
+
+// Validation for posts
+export function validatePost(
+    name: string,
+    message: string
+): string | null {
+    if (name.trim() === "") {
+        return "Name cannot be empty!";
+    }
+
+    if (name.trim().length > 80) {
+        return "Name cannot exceed 80 characters!";
+    }
+
+    if (message.trim() === "") {
+        return "Message cannot be empty!"
+    }
+
+    if (message.trim().length > 500) {
+        return "Message cannot exceed 500 characters!";
+    }
+
+    return null;
 }
