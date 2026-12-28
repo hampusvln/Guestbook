@@ -30,3 +30,7 @@ export function addPost(
 
     return post;
 }
+
+export function getPosts(): Post[] {
+    return posts;
+}
