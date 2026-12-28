@@ -1,4 +1,4 @@
-export interface guestbookPost {
+export interface Post {
     id: string;
     name: string;
     message: string;
