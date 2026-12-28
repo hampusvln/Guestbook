@@ -38,3 +38,30 @@ export function createPostCard(post: Post): HTMLLIElement{
 
     return postCard;
 }
+
+export function renderPosts(
+    postList: Post[] = getPosts()
+): void {
+
+    const postListElement = 
+        document.querySelector("#entry-list");
+
+    const emptyState = 
+        document.querySelector<HTMLElement>(
+            "#empty-state"
+        );
+
+    if (!postListElement || !emptyState) {
+        return;
+    }
+
+    emptyState.hidden = postList.length > 0;
+
+    postListElement.replaceChildren();
+
+    postList.forEach((post) => {
+        const postCard = createPostCard(post);
+
+        postListElement.append(postCard);
+    });
+}
