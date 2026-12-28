@@ -3,7 +3,9 @@
 // =====================
 
 import { initializeFormEvents } from "./events";
-import { renderPosts } from "./render";
+import { renderApp, renderPosts } from "./render";
 
+
+
+renderApp();
 initializeFormEvents();
-renderPosts();

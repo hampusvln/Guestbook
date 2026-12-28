@@ -65,3 +65,7 @@ export function renderPosts(
         postListElement.append(postCard);
     });
 }
+
+export function renderApp(): void{
+    renderPosts();
+}
