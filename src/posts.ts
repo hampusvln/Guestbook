@@ -5,7 +5,7 @@
 import { Post } from "./types";
 
 // =====================
-//        ????
+//        Post 
 // =====================
 
 export const posts: Post[] =[];
@@ -14,7 +14,7 @@ export const posts: Post[] =[];
 export function addPost(
     name: string,
     message: string
-): Post | undefined {
+): Post | string {
 
     const validationError = validatePost(
         name,
@@ -23,7 +23,7 @@ export function addPost(
 
     if (validationError !== null) {
         console.log(validationError);
-        return undefined;
+        return validationError;
     }
 
     const post: Post = {
