@@ -4,7 +4,7 @@
 
 import { Post } from "./types.js";
 
-import { addPost, getPosts } from "./posts.js";
+import { getPosts } from "./posts.js";
 
 // Create post card
 export function createPostCard(post: Post): HTMLLIElement{
@@ -39,6 +39,19 @@ export function createPostCard(post: Post): HTMLLIElement{
     return postCard;
 }
 
+// total posts counter
+export function postCounter(): void {
+    const totalPosts = getPosts().length
+
+    const totalPostsElement = 
+        document.querySelector("#entry-count");
+
+    if (totalPostsElement){
+        totalPostsElement.textContent = String(totalPosts);
+    }
+
+}
+
 export function renderPosts(
     postList: Post[] = getPosts()
 ): void {
@@ -68,4 +81,5 @@ export function renderPosts(
 
 export function renderApp(): void{
     renderPosts();
+    postCounter();
 }
