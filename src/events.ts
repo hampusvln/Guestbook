@@ -57,7 +57,9 @@ export function initializeFormEvents(): void {
             if (typeof newPost === "string") {
                 return showFormError(newPost)
             } else {
-                renderApp(); 
+                showFormError("");
+                renderApp();
+                form.reset();
             }
         })
     }
