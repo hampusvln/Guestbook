@@ -40,7 +40,7 @@ export function createPostCard(post: Post): HTMLLIElement{
     const formattedDate = new Date(post.createdAt).toLocaleDateString("sv-SE");
 
     createdDate.textContent = `Created: ${formattedDate}`;
-
+    
     // Appends
     postCard.append(createdDate);
 

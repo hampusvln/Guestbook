@@ -68,3 +68,15 @@ export function validatePost(
 
     return null;
 }
+
+// Remove post
+export function removePost(id: string): void {
+    const index = posts.findIndex((post) => post.id === id);
+
+    if (index === -1) {
+        console.log("Post not found!");
+        return;
+    }
+
+    posts.splice(index, 1);
+}
