@@ -4,7 +4,7 @@
 
 import { Post } from "./types.js";
 
-import { getPosts } from "./posts.js";
+import { getPosts, removePost } from "./posts.js";
 
 // Create post card
 export function createPostCard(post: Post): HTMLLIElement{
@@ -41,8 +41,32 @@ export function createPostCard(post: Post): HTMLLIElement{
 
     createdDate.textContent = `Created: ${formattedDate}`;
 
+    // Delete post button
+    const deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.classList.add("button", "button-danger");
+
+    deleteButton.setAttribute("aria-label", `Delete post: ${post.id}`);
+
+    deleteButton.addEventListener("click", () => {
+        const confirmed = window.confirm(`Are you sure you want to delete this post?`);
+
+        if (!confirmed){
+            return;
+        }
+
+	removePost(post.id);
+
+	renderApp();
+    });
+
     // Appends
-    postCard.append(createdDate);
+
+    postCard.append(createdDate, deleteButton);
 
     content.append(author, message);
 
