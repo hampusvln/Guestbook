@@ -14,6 +14,7 @@ export function createPostCard(post: Post): HTMLLIElement{
 
     postCard.dataset.postId = post.id;
 
+    // Header and author name
     const header = document.createElement("div");
 
     header.classList.add("entry-header");
@@ -24,11 +25,24 @@ export function createPostCard(post: Post): HTMLLIElement{
 
     author.textContent = post.name;
 
+    // Message entry
     const message = document.createElement("p");
 
     message.classList.add("entry-message");
 
     message.textContent = post.message;
+
+    // Post creation date
+    const createdDate = document.createElement("time");
+
+    createdDate.classList.add("entry-date");
+
+    const formattedDate = new Date(post.createdAt).toLocaleDateString("sv-SE");
+
+    createdDate.textContent = `Created: ${formattedDate}`;
+
+    // Appends
+    postCard.append(createdDate);
 
     content.append(author, message);
 
